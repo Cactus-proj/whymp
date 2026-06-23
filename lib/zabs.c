@@ -8,7 +8,7 @@ void wmpz_abs(wmpz_ptr w, wmpz_ptr u) {
   if (SIZ(u) >= 0) {
     size = SIZ(u);
   } else {
-    size = -SIZ(u);
+    size = - SIZ(u);
   }
   if (!(u == w)) {
     wp = wmpz_realloc(w, size);

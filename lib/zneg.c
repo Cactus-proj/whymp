@@ -6,12 +6,12 @@ void wmpz_neg(wmpz_ptr w, wmpz_ptr u) {
   uint64_t * wp;
   uint64_t * up;
   usize = SIZ(u);
-  wsize = -usize;
+  wsize = - usize;
   if (!(u == w)) {
     if (usize >= 0) {
       size = usize;
     } else {
-      size = -usize;
+      size = - usize;
     }
     wp = wmpz_realloc(w, size);
     up = PTR(u);

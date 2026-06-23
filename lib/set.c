@@ -20,7 +20,7 @@ uint64_t abs_cast(int64_t x) {
   if (x >= INT64_C(0)) {
     return (uint64_t)x;
   } else {
-    return (uint64_t)-(x + INT64_C(1)) + UINT64_C(1);
+    return (uint64_t)- (x + INT64_C(1)) + UINT64_C(1);
   }
 }
 
@@ -39,7 +39,7 @@ void wmpz_set_si(wmpz_ptr dst, int64_t src) {
   if (src >= INT64_C(0)) {
     size1 = size;
   } else {
-    size1 = -size;
+    size1 = - size;
   }
   SIZ(dst) = size1;
   (void)(dst);

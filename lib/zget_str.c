@@ -28,7 +28,7 @@ char * wmpz_get_str(char * sp, int32_t base, wmpz_ptr u) {
   }
   base1 = base;
   if (base1 <= 0) {
-    base1 = -base1;
+    base1 = - base1;
   }
   if (base1 <= 1) {
     base1 = 10;
@@ -36,7 +36,7 @@ char * wmpz_get_str(char * sp, int32_t base, wmpz_ptr u) {
   if (SIZ(u) >= 0) {
     un = SIZ(u);
   } else {
-    un = -SIZ(u);
+    un = - SIZ(u);
   }
   if (un == 0) {
     sp[0] = '0';

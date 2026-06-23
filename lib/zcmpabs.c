@@ -9,12 +9,12 @@ int32_t wmpz_cmpabs(wmpz_ptr u, wmpz_ptr v) {
   if (SIZ(u) >= 0) {
     usize = SIZ(u);
   } else {
-    usize = -SIZ(u);
+    usize = - SIZ(u);
   }
   if (SIZ(v) >= 0) {
     vsize = SIZ(v);
   } else {
-    vsize = -SIZ(v);
+    vsize = - SIZ(v);
   }
   dsize = usize - vsize;
   if (!(dsize == 0)) {
@@ -40,7 +40,7 @@ int32_t wmpz_cmpabs_ui(wmpz_ptr u, uint64_t v_digit) {
       return 0;
     }
   }
-  if ((un >= 0 ? un : -un) == 1) {
+  if ((un >= 0 ? un : - un) == 1) {
     up = PTR(u);
     ul = *up;
     (void)(u);

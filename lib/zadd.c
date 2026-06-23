@@ -89,8 +89,8 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
   v1 = v;
   usize = SIZ(u1);
   vsize = SIZ(v1);
-  abs_usize = usize >= 0 ? usize : -usize;
-  abs_vsize = vsize >= 0 ? vsize : -vsize;
+  abs_usize = usize >= 0 ? usize : - usize;
+  abs_vsize = vsize >= 0 ? vsize : - vsize;
   if (abs_usize < abs_vsize) {
     z = u1;
     u1 = v1;
@@ -146,7 +146,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
       wsize = abs_usize;
       normalize(wp, &wsize);
       if (usize < 0) {
-        wsize = -wsize;
+        wsize = - wsize;
       }
     } else {
       wsize = abs_usize;
@@ -162,7 +162,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
           usb3 = res3;
           normalize(wp, &wsize);
           if (usize >= 0) {
-            wsize = -wsize;
+            wsize = - wsize;
           }
         } else {
           struct_res4 = open_rx(wp, vp2);
@@ -174,7 +174,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
           usb4 = res4;
           normalize(wp, &wsize);
           if (usize < 0) {
-            wsize = -wsize;
+            wsize = - wsize;
           }
         }
         (void)(v1);
@@ -191,7 +191,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
             usb5 = res5;
             normalize(wp, &wsize);
             if (usize >= 0) {
-              wsize = -wsize;
+              wsize = - wsize;
             }
           } else {
             struct_res6 = open_rx(wp, up2);
@@ -203,7 +203,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
             usb6 = res6;
             normalize(wp, &wsize);
             if (usize < 0) {
-              wsize = -wsize;
+              wsize = - wsize;
             }
           }
           (void)(u1);
@@ -220,7 +220,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
             usb7 = res7;
             normalize(wp, &wsize);
             if (usize >= 0) {
-              wsize = -wsize;
+              wsize = - wsize;
             }
           } else {
             struct_res8 = open_sep(wp, up3, vp3);
@@ -232,7 +232,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
             usb8 = res8;
             normalize(wp, &wsize);
             if (usize < 0) {
-              wsize = -wsize;
+              wsize = - wsize;
             }
           }
           (void)(u1);
@@ -288,7 +288,7 @@ void wmpz_add(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
     wp[abs_usize] = cy;
     wsize = abs_usize + (int32_t)cy;
     if (usize < 0) {
-      wsize = -wsize;
+      wsize = - wsize;
     }
   }
   SIZ(w) = wsize;
@@ -303,7 +303,7 @@ void wmpz_add_ui(wmpz_ptr w, wmpz_ptr u, uint64_t v) {
   int32_t wsize;
   uint64_t * wp1;
   uint64_t cy;
-  uint64_t result, result1;
+  uint64_t o, o1;
   uint64_t * up;
   uint64_t * up1;
   usize = SIZ(u);
@@ -317,7 +317,7 @@ void wmpz_add_ui(wmpz_ptr w, wmpz_ptr u, uint64_t v) {
   if (usize >= 0) {
     abs_usize = usize;
   } else {
-    abs_usize = -usize;
+    abs_usize = - usize;
   }
   uw = u == w;
   wsize = abs_usize + 1;
@@ -325,12 +325,12 @@ void wmpz_add_ui(wmpz_ptr w, wmpz_ptr u, uint64_t v) {
   cy = UINT64_C(0);
   if (usize >= 0) {
     if (uw) {
-      result = wmpn_add_1_in_place(wp1, abs_usize, v);
-      cy = result;
+      o = wmpn_add_1_in_place(wp1, abs_usize, v);
+      cy = o;
     } else {
       up = PTR(u);
-      result1 = wmpn_add_1(wp1, up, abs_usize, v);
-      cy = result1;
+      o1 = wmpn_add_1(wp1, up, abs_usize, v);
+      cy = o1;
       (void)(u);
     }
     wp1[abs_usize] = cy;
@@ -342,7 +342,7 @@ void wmpz_add_ui(wmpz_ptr w, wmpz_ptr u, uint64_t v) {
         wsize = 1;
       } else {
         wmpn_sub_1_in_place(wp1, abs_usize, v);
-        wsize = -(abs_usize - (wp1[abs_usize - 1] == UINT64_C(0)));
+        wsize = - (abs_usize - (wp1[abs_usize - 1] == UINT64_C(0)));
       }
     } else {
       up1 = PTR(u);
@@ -351,7 +351,7 @@ void wmpz_add_ui(wmpz_ptr w, wmpz_ptr u, uint64_t v) {
         wsize = 1;
       } else {
         wmpn_sub_1(wp1, up1, abs_usize, v);
-        wsize = -(abs_usize - (wp1[abs_usize - 1] == UINT64_C(0)));
+        wsize = - (abs_usize - (wp1[abs_usize - 1] == UINT64_C(0)));
       }
       (void)(u);
     }

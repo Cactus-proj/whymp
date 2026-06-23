@@ -26,9 +26,9 @@ void wmpz_tdiv_qr(wmpz_ptr quot, wmpz_ptr rem, wmpz_ptr num, wmpz_ptr den) {
   if (ns >= 0) {
     nl = ns;
   } else {
-    nl = -ns;
+    nl = - ns;
   }
-  dl = ds >= 0 ? ds : -ds;
+  dl = ds >= 0 ? ds : - ds;
   ql = nl - dl + 1;
   if (ql <= 0) {
     if (!(num == rem)) {
@@ -79,12 +79,12 @@ void wmpz_tdiv_qr(wmpz_ptr quot, wmpz_ptr rem, wmpz_ptr num, wmpz_ptr den) {
   if ((ns ^ ds) >= 0) {
     qs = ql;
   } else {
-    qs = -ql;
+    qs = - ql;
   }
   if (ns >= 0) {
     rs = dl;
   } else {
-    rs = -dl;
+    rs = - dl;
   }
   SIZ(quot) = qs;
   SIZ(rem) = rs;
@@ -102,7 +102,7 @@ uint64_t wmpz_tdiv_qr_ui(wmpz_ptr quot, wmpz_ptr rem, wmpz_ptr dividend,
   int32_t qn;
   uint64_t rl;
   uint64_t * np;
-  uint64_t result, result1;
+  uint64_t o, o1;
   uint64_t * np1;
   int32_t rs;
   uint64_t * rp;
@@ -117,7 +117,7 @@ uint64_t wmpz_tdiv_qr_ui(wmpz_ptr quot, wmpz_ptr rem, wmpz_ptr dividend,
   if (ns >= 0) {
     nn = ns;
   } else {
-    nn = -ns;
+    nn = - ns;
   }
   qp = wmpz_realloc(quot, nn);
   qn = nn;
@@ -125,12 +125,12 @@ uint64_t wmpz_tdiv_qr_ui(wmpz_ptr quot, wmpz_ptr rem, wmpz_ptr dividend,
   if (quot == dividend) {
     np = alloca((uint32_t)nn * sizeof(uint64_t));
     wmpn_copyd_sep(np, qp, nn);
-    result = wmpn_divrem_1(qp, np, nn, divisor);
-    rl = result;
+    o = wmpn_divrem_1(qp, np, nn, divisor);
+    rl = o;
   } else {
     np1 = PTR(dividend);
-    result1 = wmpn_divrem_1(qp, np1, nn, divisor);
-    rl = result1;
+    o1 = wmpn_divrem_1(qp, np1, nn, divisor);
+    rl = o1;
     (void)(dividend);
   }
   if (rl == UINT64_C(0)) {
@@ -151,7 +151,7 @@ uint64_t wmpz_tdiv_qr_ui(wmpz_ptr quot, wmpz_ptr rem, wmpz_ptr dividend,
   if (ns >= 0) {
     qs = qn;
   } else {
-    qs = -qn;
+    qs = - qn;
   }
   SIZ(quot) = qs;
   (void)(quot);

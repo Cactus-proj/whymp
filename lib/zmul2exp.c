@@ -14,7 +14,7 @@ void wmpz_mul_2exp(wmpz_ptr r, wmpz_ptr u, uint64_t cnt) {
   if (SIZ(u) >= 0) {
     un = SIZ(u);
   } else {
-    un = -SIZ(u);
+    un = - SIZ(u);
   }
   limb_cnt = (int32_t)(cnt / UINT64_C(64));
   rn = un + limb_cnt;
@@ -47,7 +47,7 @@ void wmpz_mul_2exp(wmpz_ptr r, wmpz_ptr u, uint64_t cnt) {
       (void)(u);
     }
     wmpn_zero(rp, limb_cnt);
-    SIZ(r) = SIZ(u) >= 0 ? rn : -rn;
+    SIZ(r) = SIZ(u) >= 0 ? rn : - rn;
     (void)(r);
     return;
   }

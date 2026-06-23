@@ -15,7 +15,7 @@ int32_t wmpz_cmp(wmpz_ptr u, wmpz_ptr v) {
   if (usize >= 0) {
     asize = usize;
   } else {
-    asize = -usize;
+    asize = - usize;
   }
   up = PTR(u);
   vp = PTR(v);
@@ -25,7 +25,7 @@ int32_t wmpz_cmp(wmpz_ptr u, wmpz_ptr v) {
   if (usize >= 0) {
     return cmp;
   } else {
-    return -cmp;
+    return - cmp;
   }
 }
 
@@ -79,7 +79,7 @@ int32_t wmpz_cmp_si(wmpz_ptr u, int64_t v_digit) {
     if (ul > vl) {
       return usize;
     } else {
-      return -usize;
+      return - usize;
     }
   }
 }

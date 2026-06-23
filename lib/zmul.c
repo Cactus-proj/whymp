@@ -37,8 +37,8 @@ void wmpz_mul(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
   usize = SIZ(u1);
   vsize = SIZ(v1);
   sign_product = usize ^ vsize;
-  usize = usize >= 0 ? usize : -usize;
-  vsize = vsize >= 0 ? vsize : -vsize;
+  usize = usize >= 0 ? usize : - usize;
+  vsize = vsize >= 0 ? vsize : - vsize;
   if (usize < vsize) {
     z1 = u1;
     u1 = v1;
@@ -71,7 +71,7 @@ void wmpz_mul(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
     if (sign_product >= 0) {
       wsize = usize;
     } else {
-      wsize = -usize;
+      wsize = - usize;
     }
     SIZ(w) = wsize;
     (void)(w);
@@ -131,7 +131,7 @@ void wmpz_mul(wmpz_ptr w, wmpz_ptr u, wmpz_ptr v) {
     ALLOC(w) = wsize1;
   }
   wsize1 = wsize1 - (cy2 == UINT64_C(0));
-  wsize1 = sign_product < 0 ? -wsize1 : wsize1;
+  wsize1 = sign_product < 0 ? - wsize1 : wsize1;
   PTR(w) = wpqt1;
   SIZ(w) = wsize1;
   (void)(w);
@@ -150,7 +150,7 @@ void wmpz_mul_si(wmpz_ptr prod, wmpz_ptr mult, int64_t small_mult) {
     SIZ(prod) = 0;
     return;
   }
-  size = sign_product >= 0 ? sign_product : -sign_product;
+  size = sign_product >= 0 ? sign_product : - sign_product;
   sml = abs_cast(small_mult);
   pp = wmpz_realloc(prod, size + 1);
   if (prod == mult) {
@@ -163,7 +163,7 @@ void wmpz_mul_si(wmpz_ptr prod, wmpz_ptr mult, int64_t small_mult) {
   }
   pp[size] = cy;
   size = size + !(cy == UINT64_C(0));
-  size = (sign_product < 0) ^ (small_mult < INT64_C(0)) ? -size : size;
+  size = (sign_product < 0) ^ (small_mult < INT64_C(0)) ? - size : size;
   SIZ(prod) = size;
   (void)(prod);
   return;
@@ -180,7 +180,7 @@ void wmpz_mul_ui(wmpz_ptr prod, wmpz_ptr mult, uint64_t small_mult) {
     SIZ(prod) = 0;
     return;
   }
-  size = sign_product >= 0 ? sign_product : -sign_product;
+  size = sign_product >= 0 ? sign_product : - sign_product;
   pp = wmpz_realloc(prod, size + 1);
   if (prod == mult) {
     cy = wmpn_mul_1_in_place(pp, size, small_mult);
@@ -192,7 +192,7 @@ void wmpz_mul_ui(wmpz_ptr prod, wmpz_ptr mult, uint64_t small_mult) {
   }
   pp[size] = cy;
   size = size + !(cy == UINT64_C(0));
-  size = sign_product < 0 ? -size : size;
+  size = sign_product < 0 ? - size : size;
   SIZ(prod) = size;
   (void)(prod);
   return;

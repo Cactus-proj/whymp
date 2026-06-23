@@ -77,7 +77,7 @@ int32_t wmpz_set_str(wmpz_ptr r, char * sp, int32_t base) {
     rp = wmpz_realloc(r, alloc);
     rn = wmpn_set_str_bits(rp, dp, (uint32_t)dn, bits);
     if (!(sign == 0)) {
-      rn1 = -rn;
+      rn1 = - rn;
     } else {
       rn1 = rn;
     }
@@ -90,7 +90,7 @@ int32_t wmpz_set_str(wmpz_ptr r, char * sp, int32_t base) {
     rn2 = wmpn_set_str_other(rp1, dp, (uint32_t)dn, (uint64_t)base, info);
     rn3 = rn2 - (rp1[rn2 - 1] == UINT64_C(0));
     if (!(sign == 0)) {
-      rn4 = -rn3;
+      rn4 = - rn3;
     } else {
       rn4 = rn3;
     }

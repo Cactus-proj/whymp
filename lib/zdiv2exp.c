@@ -11,7 +11,7 @@ void wmpz_tdiv_q_2exp(wmpz_ptr r, wmpz_ptr u, uint64_t cnt) {
   uint64_t * up1;
   un = SIZ(u);
   limb_cnt = (int32_t)(cnt / UINT64_C(64));
-  rn = (un >= 0 ? un : -un) - limb_cnt;
+  rn = (un >= 0 ? un : - un) - limb_cnt;
   if (rn <= 0) {
     SIZ(r) = 0;
     return;
@@ -37,7 +37,7 @@ void wmpz_tdiv_q_2exp(wmpz_ptr r, wmpz_ptr u, uint64_t cnt) {
       }
       (void)(u);
     }
-    SIZ(r) = SIZ(u) >= 0 ? rn : -rn;
+    SIZ(r) = SIZ(u) >= 0 ? rn : - rn;
     (void)(r);
     return;
   }

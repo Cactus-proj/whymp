@@ -29,8 +29,8 @@ void wmpn_redc_1(uint64_t * rp, uint64_t * up, uint64_t * mp, int32_t n,
       }
     }
   }
-  uqt = u + -n;
-  o2 = wmpn_add_n1(rp, u, u + -n, n);
+  uqt = u + - n;
+  o2 = wmpn_add_n1(rp, u, u + - n, n);
   cy = o2;
   if (!(cy == UINT64_C(0))) {
     wmpn_sub_n_in_place(rp, mp, n);
@@ -162,7 +162,7 @@ void wmpn_powm(uint64_t * rp, uint64_t * bp, int32_t bn, uint64_t * ep,
   windowsize = win_size(ebi);
   m0 = *mp;
   im = binvert_limb(m0);
-  mip = -im;
+  mip = - im;
   pp = alloca(((uint32_t)n << ((uint32_t)windowsize - 1U)) * sizeof(uint64_t));
   this_pp = pp + 0;
   redcify(this_pp, bp, bn, mp, n);
